@@ -21,7 +21,7 @@ class MyProblm(ea.Problem):  # 继承Problem父类
         M = 1  # 初始化M（目标维数）
         maxormins = [1]  # 初始化maxormins（目标最小，最大化表记列表， 1 为最小化该目标， -1为最大化该目标）
         Dim = 3    # 初始化Dim（决策变量维数）
-        varTypes = [0] * Dim
+        varTypes = [0] * Dim  # 初始化varTypes（决策变量类型，0表示对应变量是连续的，1表示是离散的）
         lb = [0, 0, 0]  # 决策变量下界
         ub = [100, 100, 100]  # 决策变量上界
         lbin = [1, 1, 1]
@@ -38,12 +38,12 @@ class MyProblm(ea.Problem):  # 继承Problem父类
         for i, c in zip(range(len(C)), C):
             x[c] = Vars[:, [i]]  # Vars中存储了决策变量，赋值给字典格式的x
 
-        pop.Objv = sum(x[c]*data[c]['cost'] for c in C)
-        # 计算目标函数值，赋值给pop种群对象的ObjV属性
+        pop.Objv = sum(x[c]*data[c]['cost'] for c in C)   # 计算目标函数值，赋值给pop种群对象的ObjV属性
         print(pop.Objv)
         # 采用可行性法则处理约束
         pop.CV = np.hstack([-sum(x[c] for c in C) + 100,  # 体积约束，即x1 + x2 + x3 >= 100
-                            -sum(x[c] * (data[c]['abv'] - abv) for c in C)])  # 组成成分约束，即0.005*x1 - 0.003*x2 - 0.004*x3 >= 0.04])
+                            -sum(x[c] * (data[c]['abv'] - abv) for c in C)  # 组成成分约束，即0.005*x1 - 0.003*x2 - 0.004*x3 >= 0.04])
+                            ])
 
 
 '''==实例化问题对象=='''
@@ -69,7 +69,7 @@ BestIndi.save()   # 最后一代种群的信息保存到文件中
 print('评价次数：%s'% myAlgorithm.evalsNum)
 print('时间已过 %s 秒'% myAlgorithm.passTime)
 if BestIndi.sizes != 0:
-    print("最优的目标函数值为：%s"%BestIndi.ObjV[0][0])
+    print("最优的目标函数值为：%s"% BestIndi.ObjV[0][0])
     print('最优的控制变量值为：')
     for i in range(BestIndi.Phen.shape[1]):
         print(BestIndi.Phen[0, i])
