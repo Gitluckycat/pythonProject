@@ -1,0 +1,23 @@
+from heapq import *
+
+
+def dijkstra(graph, start):
+    vnum = len(graph)  # 顶点个数
+    paths = {}
+    cands = [(0, start, start)]
+    heapify(cands)   # 转化为小顶堆，便于找到权重最小的边
+    count = 0
+    while count < vnum and cands is not None:
+        print(cands)
+        plen, u, vmin = heappop(cands)   # 选出累计路径最短的边
+        if paths.get(vmin) is not None:  # 如果已经找到到vmin的最短路径就跳过
+            continue
+        paths[vmin] = plen  # 存入最短边
+        for next_edge in graph[vmin]:
+            if not paths.get(vmin) is not None:   # 如果找到vmin的最短路径就跳过
+                heappush(cands, (plen + next_edge[0], u, next_edge[2]))
+
+        count += 1
+
+    return paths
+
