@@ -14,7 +14,7 @@ def dijkstra(graph, start):
             continue
         paths[vmin] = plen  # 存入最短边
         for next_edge in graph[vmin]:
-            if not paths.get(vmin) is not None:   # 如果找到vmin的最短路径就跳过
+            if not paths.get(next_edge[2]):   # 如果找到vmin的最短路径就跳过
                 heappush(cands, (plen + next_edge[0], u, next_edge[2]))
 
         count += 1

@@ -18,27 +18,25 @@ wm_data = utils.shuffle(data)
 
 Y = wm_data["好瓜"].values
 X = wm_data.drop("好瓜", axis=1).values
-
-encoder = LabelEncoder()
-y_label = encoder.fit_transform(Y)
-color_label = LabelEncoder().fit_transform(wm_data['色泽'].values)
-gen_shape = LabelEncoder().fit_transform(wm_data["根蒂"].values)
-lisen_label = LabelEncoder().fit_transform(wm_data["敲声"].values)
-wenli = LabelEncoder().fit_transform(wm_data['纹理'].values)
-shape_label = LabelEncoder().fit_transform(wm_data["脐部"].values)
-chugan_label = LabelEncoder().fit_transform(wm_data["触感"].values)
-
-feature_list = list(wm_data.columns[1:len(wm_data.columns)-1])
-target_names = wm_data.columns[len(wm_data.columns)-1]
-
-# print(wm_data[feature_list[0]])
+x = dict(X)
+print(x)
+# encoder = LabelEncoder()
+# y_label = encoder.fit_transform(Y)
+# color_label = LabelEncoder().fit_transform(wm_data['色泽'].values)
+# gen_shape = LabelEncoder().fit_transform(wm_data["根蒂"].values)
+# lisen_label = LabelEncoder().fit_transform(wm_data["敲声"].values)
+# wenli = LabelEncoder().fit_transform(wm_data['纹理'].values)
+# shape_label = LabelEncoder().fit_transform(wm_data["脐部"].values)
+# chugan_label = LabelEncoder().fit_transform(wm_data["触感"].values)
+#
+# feature_list = list(wm_data.columns[1:len(wm_data.columns)-1])
+# target_names = wm_data.columns[len(wm_data.columns)-1]
+#
+# print(feature_list)
 # print(wm_data.head())
 # print(wm_data.describe())
-
-
-# x_train, x_test, y_train, y_test = train_test_split(X, Y, test_size=0.3, random_state=1)
-
-
+#
+#
 # def plot_scatter(wm_data):
 #     plt.figure(figsize=(16, 10))
 #     for i in range(6):
@@ -58,8 +56,8 @@ target_names = wm_data.columns[len(wm_data.columns)-1]
 #
 #
 # plot_scatter(wm_data)
-
-wm_data.drop(['编号'], axis=1, inplace=True)
+#
+# # wm_data.drop(['编号'], axis=1, inplace=True)
 # std_1 = MinMaxScaler()
 # std_2 = MinMaxScaler()
 # std_3 = MinMaxScaler()
@@ -77,12 +75,13 @@ wm_data.drop(['编号'], axis=1, inplace=True)
 #
 # plt.figure(figsize=(10, 8))
 # corr = wm_data.corr()
+# print(corr)
 # sns.heatmap(corr, annot=True, cmap='RdBu')
 # plt.show()
-
-
-wm_data.plot(x='好瓜', kind='bar')
-plt.show()
+#
+#
+# wm_data.plot(x='好瓜', kind='bar')
+# plt.show()
 
 
 
