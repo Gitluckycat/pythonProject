@@ -9,7 +9,6 @@ class Spot:
 # class Graph:
 
 
-
 class Transportation:
     def __init__(self, mode, time, cost):
         self.mode = mode  # 定义交通模式，如步行，公交车或自驾
